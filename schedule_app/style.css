@@ -1,0 +1,219 @@
+:root {
+    --primary-color: #4F46E5;
+    --primary-hover: #4338ca;
+    --bg-color: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --border-color: #E5E7EB;
+    --accent-color: #818CF8;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+
+    button.active {
+        background-color: var(--primary-color);
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+    }
+
+    :root {
+        --primary-color: #4F46E5;
+        --primary-hover: #4338ca;
+        --bg-color: #F3F4F6;
+        --card-bg: #FFFFFF;
+        --text-primary: #1F2937;
+        --text-secondary: #6B7280;
+        --border-color: #E5E7EB;
+        --accent-color: #818CF8;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+
+        button.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #E5E7EB;
+        }
+
+        /* Schedule Container */
+        .schedule-container {
+            flex: 1;
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            /* Container itself doesn't scroll, the grid does? No, grid is inside */
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .schedule-grid {
+            display: grid;
+            /* Columns set by JS */
+            /* Rows set by JS */
+            overflow: auto;
+            /* This is the main scrollable area */
+            height: 100%;
+            width: 100%;
+            position: relative;
+            background-color: #FAFAFA;
+        }
+
+        /* Headers */
+        .header-cell {
+            background-color: #FAFAFA;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            /* Above events? No, events are z-index 5. Headers above events. */
+            height: 40px;
+            /* Fixed header height */
+        }
+
+        .corner-cell {
+            z-index: 30;
+            /* Top-left corner above everything */
+            left: 0;
+            width: 60px;
+            /* Match time col width */
+            background-color: #F3F4F6;
+        }
+
+        .room-header {
+            padding: 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Time Column */
+        .time-cell {
+            background-color: #FAFAFA;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: start;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            padding-top: 5px;
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            /* Above grid lines */
+            width: 60px;
+            /* Fixed width */
+            height: 60px;
+            /* Match grid row height */
+        }
+
+        /* Grid Lines */
+        .grid-row-line {
+            border-bottom: 1px solid #F3F4F6;
+            height: 60px;
+            pointer-events: none;
+        }
+
+        .grid-col-line {
+            border-right: 1px solid #F3F4F6;
+            pointer-events: none;
+        }
+
+        /* Event Card */
+        .event-card {
+            background-color: #EEF2FF;
+            border-left: 4px solid var(--primary-color);
+            padding: 0.25rem 0.5rem;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 10;
+            /* Above grid lines, below headers */
+        }
+
+        .event-card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+            z-index: 25;
+            /* Above headers when hovered? Maybe not above sticky headers */
+        }
+
+        .event-subject {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .event-info {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        /* Scrollbar styling */
+        .schedule-grid::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+
+        .schedule-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .schedule-grid::-webkit-scrollbar-thumb {
+            background: #c7c7c7;
+            border-radius: 4px;
+        }
+
+        .schedule-grid::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    }
